@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Maison Dorée – Cuisine française d'exception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0d0b09;
+      --card: #141210;
+      --border: #2a2420;
+      --fg: #ede8df;
+      --fg-muted: #7a6f62;
+      --primary: #c9973a;
+      --primary-fg: #0d0b09;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg );
+      color: var(--fg);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(13, 11, 9, 0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: rgba(237, 232, 223, 0.7);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--fg);
+      transition: all 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(10px, 10px);
+    }
+
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s;
+      }
+
+      .nav-links.active { max-height: 400px; }
+
+      .nav-links li { border-bottom: 1px solid var(--border); }
+
+      .nav-links a {
+        display: block;
+        padding: 16px 24px;
+      }
+    }
+
+    /* SECTIONS */
+    section { padding: 96px 24px; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+    }
+
+    .overline {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 64px;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: scaleIn 1.2s ease-out;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(13, 11, 9, 0.6), rgba(13, 11, 9, 0.5), var(--bg));
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 720px;
+      padding: 0 24px;
+      z-index: 10;
+      animation: fadeInUp 1s ease-out 0.3s both;
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-content p {
+      color: rgba(237, 232, 223, 0.7);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 36px;
+      animation: fadeInUp 1s ease-out 0.5s both;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease-out 0.7s both;
+    }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-block;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.3s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 151, 58, 0.3);
+    }
+
+    .btn-outline {
+      padding: 14px 32px;
+      border: 2px solid rgba(237, 232, 223, 0.3);
+      color: var(--fg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+      display: inline-block;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(201, 151, 58, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* FEATURES */
+    .features {
+      background: var(--card);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 48px;
+      text-align: center;
+    }
+
+    .feature {
+      animation: fadeInUp 0.8s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .feature h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+    }
+
+    /* DISHES */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .dish-card {
+      animation: fadeInUp 0.8s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-12px);
+    }
+
+    .dish-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      margin-bottom: 20px;
+      transition: transform 0.4s ease;
+      overflow: hidden;
+    }
+
+    .dish-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .dish-card-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .dish-card-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .dish-card-info p {
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .dish-price {
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* MENU */
+    .menu-tabs {
+      display: flex;
+      gap: 32px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 32px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+
+    .tab {
+      padding: 12px 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid transparent;
+      color: var(--fg-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      transition: all 0.3s ease;
+      position: relative;
+      margin-bottom: -15px;
+    }
+
+    .tab:hover {
+      color: var(--fg);
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .menu-item {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(42, 36, 32, 0.5);
+      animation: fadeInUp 0.6s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateX(8px);
+    }
+
+    .menu-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .menu-item-info { flex: 1; }
+
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .menu-item-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .menu-item-header .price {
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .menu-item-info p {
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* CTA */
+    .cta {
+      position: relative;
+      text-align: center;
+      margin-top: 0;
+      padding-top: 96px;
+      padding-bottom: 96px;
+    }
+
+    .cta img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 11, 9, 0.82);
+    }
+
+    .cta-content {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+      z-index: 10;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .cta-content h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .cta-content p {
+      color: rgba(237, 232, 223, 0.7);
+      margin-bottom: 36px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 64px 24px 0;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      list-style: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--fg-muted);
+      font-size: 0.8rem;
+    }
+
+    .hidden { display: none; }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      animation: fadeInUp 0.8s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateX(8px);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .contact-item h3 {
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item p { font-size: 0.95rem; }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 32px;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .info-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .info-card p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .info-card p span {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .degustation-price {
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .two-col img {
+      width: 100%;
+      object-fit: cover;
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .two-col .text {
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    .two-col .text h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .two-col .text p {
+      color: var(--fg-muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 48px;
+      text-align: center;
+    }
+
+    .value {
+      animation: fadeInUp 0.8s ease-out;
+      transition: transform 0.3s ease;
+    }
+
+    .value:hover {
+      transform: translateY(-8px);
+    }
+
+    .value-line {
+      width: 48px;
+      height: 2px;
+      background: var(--primary);
+      margin: 0 auto 24px;
+      transition: width 0.3s ease;
+    }
+
+    .value:hover .value-line {
+      width: 64px;
+    }
+
+    .value h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .value p {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 24px;
+    }
+
+    .stat p:first-child {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat p:last-child {
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: rgba(201, 151, 58, 0.1);
+      border: 1px solid rgba(201, 151, 58, 0.3);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin: 16px 0;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .trust-badge::before {
+      content: '✓';
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 48px 24px; }
+
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col .text { order: 2; }
+      .two-col img { order: 1; }
+
+      .hero { height: 60vh; margin-top: 64px; }
+
+      .menu-tabs { gap: 16px; }
+      .tab { padding: 8px 0; font-size: 0.8rem; }
+
+      .stats { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="#accueil" class="nav-logo">La Maison Dorée</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil" onclick="showPage('accueil')">Accueil</a></li>
+      <li><a href="#menu" onclick="showPage('menu')">La Carte</a></li>
+      <li><a href="#histoire" onclick="showPage('histoire')">Notre Histoire</a></li>
+      <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGES -->
+<div id="accueil" class="page">
+  <!-- HERO -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80" alt="La Maison Dorée">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="overline">Cuisine française d'exception</p>
+      <h1>La Maison <em>Dorée</em></h1>
+      <p>Une symphonie de saveurs où la tradition rencontre l'audace créative, dans un cadre d'exception.</p>
+      <div class="btn-row">
+        <button onclick="showPage('contact' )" class="btn-primary">Nous contacter</button>
+        <button onclick="showPage('menu')" class="btn-outline">Découvrir la carte</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <section style="background: var(--card); padding: 48px 24px;">
+    <div class="container" style="text-align: center;">
+      <div style="display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;">
+        <div class="trust-badge">Étoilé Michelin depuis 2018</div>
+        <div class="trust-badge">Chef 40 ans d'expérience</div>
+        <div class="trust-badge">Produits frais et locaux</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">🍽️</div>
+          <h3>Cuisine d'auteur</h3>
+          <p>Chaque plat raconte une histoire, mêlant terroir et modernité avec passion.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🍷</div>
+          <h3>Cave d'exception</h3>
+          <p>Plus de 300 références soigneusement sélectionnées par nos sommeliers.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⭐</div>
+          <h3>Excellence reconnue</h3>
+          <p>Récompensé pour la qualité, l'authenticité et le savoir-faire depuis 2018.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE DISHES -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <p class="overline">Nos créations</p>
+        <h2>Plats signatures</h2>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/filet-boeuf-rossini-eioGeKVgZAwt388UvnWq3q.webp" alt="Filet de bœuf Rossini">
+          <div class="dish-card-info">
+            <div>
+              <h3>Filet de bœuf Rossini</h3>
+              <p>Filet mignon, foie gras poêlé, sauce Périgueux</p>
+            </div>
+            <span class="dish-price">48€</span>
+          </div>
+        </div>
+        <div class="dish-card">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/risotto-cepes-b82ZDhUCmVU9NUvriQaSGC.webp" alt="Risotto aux cèpes">
+          <div class="dish-card-info">
+            <div>
+              <h3>Risotto aux cèpes</h3>
+              <p>Riz carnaroli crémeux, cèpes frais, parmesan</p>
+            </div>
+            <span class="dish-price">32€</span>
+          </div>
+        </div>
+        <div class="dish-card">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/saumon-herbes-MvPmfc4KzFEk6Zf8dMqhVw.webp" alt="Saumon en croûte d'herbes">
+          <div class="dish-card-info">
+            <div>
+              <h3>Saumon en croûte d'herbes</h3>
+              <p>Label Rouge, beurre blanc citronné</p>
+            </div>
+            <span class="dish-price">36€</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <button onclick="showPage('menu' )" class="btn-primary">Voir la carte complète</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=1600&q=80" alt="Salle du restaurant">
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+      <p class="overline">Vivez l'expérience</p>
+      <h2>Réservez votre soirée</h2>
+      <p>Laissez-vous transporter dans un univers où chaque détail est pensé pour votre plaisir et votre satisfaction.</p>
+      <button onclick="showPage('contact' )" class="btn-primary">Nous contacter</button>
+    </div>
+  </section>
+</div>
+
+<!-- MENU PAGE -->
+<div id="menu" class="page hidden">
+  <section style="background: var(--card); padding: 96px 24px; margin-top: 64px;">
+    <div class="container" style="text-align: center;">
+      <p class="overline">La carte</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700;">Notre Menu</h1>
+    </div>
+  </section>
+
+  <section style="padding: 96px 24px;">
+    <div class="container">
+      <div class="menu-tabs">
+        <button class="tab active" onclick="showMenu('entrees')">Entrées</button>
+        <button class="tab" onclick="showMenu('plats')">Plats</button>
+        <button class="tab" onclick="showMenu('desserts')">Desserts</button>
+        <button class="tab" onclick="showMenu('boissons')">Boissons</button>
+      </div>
+
+      <!-- ENTREES -->
+      <div id="entrees" class="menu-section">
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/tartare-saumon-3Pp5PhMFektCgjy3Z4Qcz7.webp" alt="Tartare de Saumon">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Tartare de Saumon</h3>
+              <span class="price">18€</span>
+            </div>
+            <p>Saumon frais, avocat, sésame torréfié, vinaigrette aux agrumes</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/veloute-champignons-B46muzLBDCwuksf27ZcLiV.webp" alt="Velouté de Champignons">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Velouté de Champignons</h3>
+              <span class="price">16€</span>
+            </div>
+            <p>Cèpes et girolles, crème de truffe, croûtons à l'ail</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/carpaccio-boeuf-aFbUNZb82MGZNP4uxVRPUC.webp" alt="Carpaccio de Bœuf">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Carpaccio de Bœuf</h3>
+              <span class="price">22€</span>
+            </div>
+            <p>Bœuf de race Limousine, roquette, parmesan, citron</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/soupe-oignon-cpSy82JvaWozn7zMySBL5X.webp" alt="Soupe à l'oignon gratinée">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Soupe à l'oignon gratinée</h3>
+              <span class="price">16€</span>
+            </div>
+            <p>Oignons caramélisés, bouillon maison, gruyère fondu et croûtons dorés</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/foie-gras-hyS3mw27rSHDixW28EnTwJ.webp" alt="Foie gras poêlé">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Foie gras poêlé</h3>
+              <span class="price">26€</span>
+            </div>
+            <p>Foie gras frais, réduction de cassis, pain d'épices</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/huitres-ZPmYdYyZpKjWrRjDTB4Bi7.webp" alt="Huîtres de Bretagne">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Huîtres de Bretagne</h3>
+              <span class="price">24€</span>
+            </div>
+            <p>Assortiment de 6 huîtres, citron, sauce mignonette</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLATS -->
+      <div id="plats" class="menu-section hidden">
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/filet-boeuf-rossini-eioGeKVgZAwt388UvnWq3q.webp" alt="Filet de bœuf Rossini">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Filet de bœuf Rossini</h3>
+              <span class="price">48€</span>
+            </div>
+            <p>Filet mignon, foie gras poêlé, sauce Périgueux</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/risotto-cepes-b82ZDhUCmVU9NUvriQaSGC.webp" alt="Risotto aux cèpes">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Risotto aux cèpes</h3>
+              <span class="price">32€</span>
+            </div>
+            <p>Riz carnaroli crémeux, cèpes frais, parmesan</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/saumon-herbes-MvPmfc4KzFEk6Zf8dMqhVw.webp" alt="Saumon en croûte d'herbes">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Saumon en croûte d'herbes</h3>
+              <span class="price">36€</span>
+            </div>
+            <p>Label Rouge, beurre blanc citronné</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/homard-thermidor-nTCjGSrqDrRaMxwe2WoUkX.webp" alt="Homard Thermidor">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Homard Thermidor</h3>
+              <span class="price">52€</span>
+            </div>
+            <p>Homard breton, sauce à la moutarde ancienne, gratin de fromage</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/canard-cerises-ZRCGmfmahgxVnM3n7n5jfy.webp" alt="Canard aux cerises">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Canard aux cerises</h3>
+              <span class="price">42€</span>
+            </div>
+            <p>Magret de canard, sauce aux cerises, légumes de saison</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/turbot-sauvage-WiNf3Qat7FnhFWrUyGNB34.webp" alt="Turbot sauvage">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Turbot sauvage</h3>
+              <span class="price">46€</span>
+            </div>
+            <p>Turbot sauvage, beurre blanc, asperges fraîches</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div id="desserts" class="menu-section hidden">
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/souffle-grand-marnier-XxY9efmAm6QK4Jks4F82bh.webp" alt="Soufflé au Grand Marnier">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Soufflé au Grand Marnier</h3>
+              <span class="price">14€</span>
+            </div>
+            <p>Soufflé chaud, sauce Grand Marnier</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/tarte-tatin-5tM4ZELWeBELDDHkqqgrr5.webp" alt="Tarte Tatin">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Tarte Tatin</h3>
+              <span class="price">12€</span>
+            </div>
+            <p>Pommes caramélisées, pâte feuilletée, crème fraîche</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663672402013/f6VP2mgT6UoJLwoKBhHkFG/mousse-chocolat-hUNquJmT2F2HQF57PaCMnq.webp" alt="Mousse au Chocolat">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Mousse au Chocolat</h3>
+              <span class="price">11€</span>
+            </div>
+            <p>Chocolat noir 70%, crème fraîche, éclats de cacao</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&q=80" alt="Panna Cotta">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Panna Cotta</h3>
+              <span class="price">10€</span>
+            </div>
+            <p>Panna cotta vanille, coulis de fruits rouges</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&q=80" alt="Mille-feuille">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Mille-feuille</h3>
+              <span class="price">11€</span>
+            </div>
+            <p>Pâte feuilletée, crème pâtissière, glaçage blanc</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&q=80" alt="Profiteroles">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Profiteroles</h3>
+              <span class="price">12€</span>
+            </div>
+            <p>Choux garnis de glace vanille, sauce chocolat chaude</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOISSONS -->
+      <div id="boissons" class="menu-section hidden">
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80" alt="Champagne Veuve Clicquot">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Champagne Veuve Clicquot</h3>
+              <span class="price">65€</span>
+            </div>
+            <p>Brut, France</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80" alt="Bordeaux Château Margaux">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Bordeaux Château Margaux</h3>
+              <span class="price">180€</span>
+            </div>
+            <p>2015, Bordeaux</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80" alt="Bourgogne Pinot Noir">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Bourgogne Pinot Noir</h3>
+              <span class="price">75€</span>
+            </div>
+            <p>2018, Côte de Nuits</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80" alt="Sancerre Blanc">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Sancerre Blanc</h3>
+              <span class="price">45€</span>
+            </div>
+            <p>2021, Loire</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80" alt="Eau pétillante">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Eau pétillante</h3>
+              <span class="price">6€</span>
+            </div>
+            <p>Perrier ou San Pellegrino</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&q=80" alt="Café">
+          <div class="menu-item-info">
+            <div class="menu-item-header">
+              <h3>Café</h3>
+              <span class="price">4€</span>
+            </div>
+            <p>Expresso ou allongé</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENU DEGUSTATION -->
+      <div style="margin-top: 64px; padding: 32px; background: var(--card ); border: 1px solid var(--border); text-align: center; animation: fadeInUp 0.8s ease-out;">
+        <p class="overline">Expérience premium</p>
+        <h3 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 700; margin-bottom: 16px;">Menu Dégustation</h3>
+        <p style="color: var(--fg-muted); margin-bottom: 16px; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Découvrez notre menu dégustation en 7 services avec accord mets et vins. Mentionnez-le lors de votre appel pour que notre équipe prépare cette expérience unique.
+        </p>
+        <p style="font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--primary);">135€ / personne</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- HISTOIRE PAGE -->
+<div id="histoire" class="page hidden">
+  <section style="background: var(--card); padding: 96px 24px; margin-top: 64px;">
+    <div class="container" style="text-align: center;">
+      <p class="overline">Notre histoire</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700;">L'histoire de La Maison Dorée</h1>
+    </div>
+  </section>
+
+  <section style="padding: 96px 24px;">
+    <div class="container">
+      <div class="two-col">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Intérieur du restaurant">
+        <div class="text">
+          <h2>Une passion née en 1998</h2>
+          <p>La Maison Dorée est née de la passion de Chef Jean-Marc Dubois, un visionnaire culinaire qui rêvait de créer un lieu où la tradition française rencontrerait l'innovation contemporaine.</p>
+          <p>Après 15 ans d'expérience dans les plus grands restaurants parisiens, Jean-Marc a décidé de concrétiser son rêve en ouvrant les portes de La Maison Dorée en 1998, dans le 8e arrondissement de Paris.</p>
+          <p>Dès le début, l'établissement s'est distingué par son approche unique : respecter les fondamentaux de la cuisine française classique tout en y apportant une touche de créativité et de modernité.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="text">
+          <h2>L'excellence reconnue</h2>
+          <p>En 2018, La Maison Dorée a reçu son étoile Michelin, consacrant plus de deux décennies de travail acharné et de dévouement à la qualité.</p>
+          <p>Cette reconnaissance n'est pas une fin en soi, mais plutôt une confirmation de notre engagement envers l'excellence. Chaque jour, notre équipe de 25 personnes travaille avec passion pour offrir une expérience gastronomique inoubliable.</p>
+          <p>Nous sélectionnons les meilleurs produits auprès de nos fournisseurs locaux, travaillons avec des producteurs de confiance et respectons les saisons pour proposer une cuisine vivante et authentique.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Chef en cuisine">
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section style="background: var(--card );">
+    <div class="container">
+      <div class="section-header">
+        <p class="overline">Nos valeurs</p>
+        <h2>Ce qui nous guide</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value">
+          <div class="value-line"></div>
+          <h3>Authenticité</h3>
+          <p>Nous croyons en la sincérité des saveurs et en l'importance de préserver l'essence de chaque ingrédient.</p>
+        </div>
+        <div class="value">
+          <div class="value-line"></div>
+          <h3>Qualité</h3>
+          <p>Chaque détail compte, du choix des produits à la présentation de chaque assiette.</p>
+        </div>
+        <div class="value">
+          <div class="value-line"></div>
+          <h3>Créativité</h3>
+          <p>L'innovation culinaire nous permet de proposer des expériences toujours nouvelles et surprenantes.</p>
+        </div>
+        <div class="value">
+          <div class="value-line"></div>
+          <h3>Respect</h3>
+          <p>Respect des produits, des traditions et surtout, respect de nos clients et de notre équipe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <p class="overline">L'équipe</p>
+        <h2>Les artisans de votre plaisir</h2>
+      </div>
+
+      <div class="two-col">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Chef Jean-Marc Dubois">
+        <div class="text">
+          <h3 style="font-family: var(--font-heading ); font-size: 1.5rem; margin-bottom: 8px;">Chef Jean-Marc Dubois</h3>
+          <p style="color: var(--primary); margin-bottom: 16px; font-weight: 500;">Fondateur & Chef Exécutif</p>
+          <p>Avec plus de 40 ans d'expérience, Jean-Marc est le cœur battant de La Maison Dorée. Son approche philosophique de la cuisine a inspiré toute une génération de chefs.</p>
+          <div class="stats">
+            <div class="stat">
+              <p>40+</p>
+              <p>Années d'expérience</p>
+            </div>
+            <div class="stat">
+              <p>1⭐</p>
+              <p>Michelin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 64px; padding: 32px; background: var(--card); border: 1px solid var(--border); text-align: center;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 16px;">Notre équipe</h3>
+        <p style="color: var(--fg-muted); margin-bottom: 16px;">25 personnes passionnées travaillent chaque jour pour vous offrir une expérience exceptionnelle : chefs, commis, serveurs, sommeliers et personnel de salle.</p>
+        <p style="color: var(--primary); font-weight: 600;">Chacun apporte son expertise et son dévouement à la réussite de votre visite.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section style="background: var(--card);">
+    <div class="container">
+      <div class="section-header">
+        <p class="overline">Jalons</p>
+        <h2>Notre parcours</h2>
+      </div>
+
+      <div style="max-width: 600px; margin: 0 auto;">
+        <div style="padding: 24px; border-left: 3px solid var(--primary); margin-bottom: 32px; animation: slideInLeft 0.8s ease-out;">
+          <p style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">1998</p>
+          <h4 style="font-family: var(--font-heading); margin-bottom: 8px;">Ouverture de La Maison Dorée</h4>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Chef Jean-Marc Dubois ouvre les portes du restaurant dans le 8e arrondissement.</p>
+        </div>
+
+        <div style="padding: 24px; border-left: 3px solid var(--primary); margin-bottom: 32px; animation: slideInLeft 0.8s ease-out 0.1s both;">
+          <p style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">2005</p>
+          <h4 style="font-family: var(--font-heading); margin-bottom: 8px;">Première reconnaissance</h4>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Le restaurant reçoit ses premières distinctions dans les guides gastronomiques.</p>
+        </div>
+
+        <div style="padding: 24px; border-left: 3px solid var(--primary); margin-bottom: 32px; animation: slideInLeft 0.8s ease-out 0.2s both;">
+          <p style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">2012</p>
+          <h4 style="font-family: var(--font-heading); margin-bottom: 8px;">Rénovation majeure</h4>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Rénovation complète de la salle pour offrir un cadre encore plus raffiné.</p>
+        </div>
+
+        <div style="padding: 24px; border-left: 3px solid var(--primary); margin-bottom: 32px; animation: slideInLeft 0.8s ease-out 0.3s both;">
+          <p style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">2018</p>
+          <h4 style="font-family: var(--font-heading); margin-bottom: 8px;">Étoile Michelin</h4>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">La Maison Dorée reçoit son étoile Michelin, couronnement de 20 ans de travail.</p>
+        </div>
+
+        <div style="padding: 24px; border-left: 3px solid var(--primary); animation: slideInLeft 0.8s ease-out 0.4s both;">
+          <p style="color: var(--primary); font-weight: 600; margin-bottom: 8px;">Aujourd'hui</p>
+          <h4 style="font-family: var(--font-heading); margin-bottom: 8px;">Vers l'excellence</h4>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Nous continuons à innover et à perfectionner notre art pour vous offrir le meilleur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="text-align: center;">
+    <div class="container">
+      <p class="overline">Prêt à découvrir ?</p>
+      <h2 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; margin-bottom: 24px;">Vivez l'expérience</h2>
+      <p style="color: var(--fg-muted); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto;">Rejoignez-nous pour une soirée inoubliable où chaque moment est une célébration du savoir-faire culinaire.</p>
+      <button onclick="showPage('contact')" class="btn-primary">Nous contacter</button>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page hidden">
+  <section style="background: var(--card); padding: 96px 24px; margin-top: 64px;">
+    <div class="container" style="text-align: center;">
+      <p class="overline">Contact</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700;">Nous contacter</h1>
+    </div>
+  </section>
+
+  <section style="padding: 96px 24px;">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- INFO -->
+        <div>
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <h3>ADRESSE</h3>
+                <p>42 Rue de la Gastronomie</p>
+                <p>75008 Paris, France</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h3>TÉLÉPHONE</h3>
+                <p><strong>+33 1 42 68 53 00</strong></p>
+                <p style="font-size: 0.85rem; color: var(--fg-muted);">Lun-Sam 10h-22h</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <h3>EMAIL</h3>
+                <p><strong>reservation@lamaisondoree.fr</strong></p>
+                <p style="font-size: 0.85rem; color: var(--fg-muted);">Réponse sous 24h</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <h3>HORAIRES</h3>
+                <p><strong>Mardi - Samedi</strong></p>
+                <p>Déj: 12h-14h | Dîn: 19h-22h30</p>
+                <p style="font-size: 0.85rem; color: var(--fg-muted);">Fermé dimanche & lundi</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">🚇</div>
+              <div>
+                <h3>TRANSPORTS</h3>
+                <p><strong>Métro Champs-Élysées</strong></p>
+                <p>Lignes 1 & 9</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO CARDS -->
+        <div>
+          <div class="info-card">
+            <h3>🍽️ Réservations</h3>
+            <p>Nous accueillons nos clients sur réservation.</p>
+            <p style="margin-top: 12px; color: var(--fg-muted); font-size: 0.85rem;">Délai minimum : 48h</p>
+            <p style="color: var(--primary); font-weight: 600; margin-top: 8px;">+33 1 42 68 53 00</p>
+          </div>
+
+          <div class="info-card">
+            <h3>✨ Menu Dégustation</h3>
+            <p>Découvrez notre menu dégustation en 7 services avec accord mets et vins.</p>
+            <div class="degustation-price">135€ / personne</div>
+            <p style="margin-top: 12px; color: var(--fg-muted); font-size: 0.85rem;">Sur demande lors de la réservation</p>
+          </div>
+
+          <div class="info-card">
+            <h3>⭐ Certifications</h3>
+            <p>✓ Étoilé Michelin depuis 2018</p>
+            <p>✓ Chef 40 ans d'expérience</p>
+            <p>✓ Produits frais et locaux</p>
+            <p style="margin-top: 12px; color: var(--fg-muted); font-size: 0.85rem;">Garantie de qualité et d'excellence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background: var(--card);">
+    <div class="container">
+      <div class="section-header">
+        <p class="overline">Questions fréquentes</p>
+        <h2>FAQ</h2>
+      </div>
+
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div style="padding: 24px; border-bottom: 1px solid var(--border); animation: fadeInUp 0.8s ease-out;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">Quel est le délai minimum pour réserver ?</h3>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Nous recommandons une réservation au minimum 48 heures à l'avance. Cependant, nous pouvons parfois accueillir des réservations de dernière minute selon la disponibilité.</p>
+        </div>
+
+        <div style="padding: 24px; border-bottom: 1px solid var(--border); animation: fadeInUp 0.8s ease-out 0.1s both;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">Proposez-vous des menus pour allergies ?</h3>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Absolument. Veuillez mentionner vos allergies lors de la réservation ou nous appeler directement. Notre chef peut adapter les menus selon vos besoins.</p>
+        </div>
+
+        <div style="padding: 24px; border-bottom: 1px solid var(--border); animation: fadeInUp 0.8s ease-out 0.2s both;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">Puis-je organiser un événement privé ?</h3>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Oui, nous proposons des espaces privatisables pour les événements. Contactez-nous directement pour discuter de vos besoins spécifiques.</p>
+        </div>
+
+        <div style="padding: 24px; border-bottom: 1px solid var(--border); animation: fadeInUp 0.8s ease-out 0.3s both;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">Quelle est la politique d'annulation ?</h3>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Les annulations sont gratuites jusqu'à 24 heures avant la réservation. Au-delà, des frais peuvent s'appliquer.</p>
+        </div>
+
+        <div style="padding: 24px; animation: fadeInUp 0.8s ease-out 0.4s both;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">Acceptez-vous les cartes de crédit ?</h3>
+          <p style="color: var(--fg-muted); font-size: 0.9rem;">Oui, nous acceptons toutes les principales cartes de crédit ainsi que les espèces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>La Maison Dorée</h3>
+      <p>Une expérience gastronomique unique alliant tradition française et créativité contemporaine.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <p>📍 42 Rue de la Gastronomie</p>
+      <p>75008 Paris</p>
+      <p>📞 +33 1 42 68 53 00</p>
+      <p>🕐 Mar–Sam 12h–22h30</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#menu" onclick="showPage('menu')">La Carte</a></li>
+        <li><a href="#histoire" onclick="showPage('histoire')">Notre Histoire</a></li>
+        <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 La Maison Dorée. Tous droits réservés.</div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.add('hidden');
+    });
+    document.getElementById(pageId).classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function showMenu(section) {
+    document.querySelectorAll('.menu-section').forEach(el => el.classList.add('hidden'));
+    document.getElementById(section).classList.remove('hidden');
+    
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
